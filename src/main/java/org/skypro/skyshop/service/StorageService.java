@@ -13,6 +13,7 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Optional;
 
 @Service
 public class StorageService {
@@ -69,5 +70,8 @@ public class StorageService {
 
         articles.put(article1.getId(), article1);
         articles.put(article2.getId(), article2);
+    }
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(products.get(id));
     }
 }
